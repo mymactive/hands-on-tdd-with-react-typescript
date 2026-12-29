@@ -22,11 +22,19 @@ https://zenn.dev/sum0/articles/07535a9cdd4a62
 git clone https://github.com/mymactive/hands-on-tdd-with-react-typescript.git
 ```
 
-以下のコマンドで環境構築をしてください
+master ブランチでは Node.js 20.19 系以降の 20.x、22.12 系以降の 22.x、または 24 以降と、pnpm 10.34.10 を使用してください（実動確認済みの Node.js は 24.24.0 です）。
+
+初回はロックファイルを変更せず、依存パッケージのインストールスクリプトを実行しない形で環境構築します。
 
 ```shell
-pnpm install
+node --version
+pnpm --version
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm exec tsc --noEmit
+pnpm test --run
 ```
+
+学習用の各ブランチには別の依存関係があるため、上記の手順は master ブランチを対象とします。
 
 各ステップは以下のブランチに配置しております
 
